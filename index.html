@@ -16,23 +16,24 @@
     main { width: min(100%, 96rem); margin: 0 auto; }
     h1 { margin: 0 0 .5rem; font-size: clamp(2.5rem, 7vw, 4.5rem); letter-spacing: -.04em; }
     .intro { max-width: 46rem; margin: 0; color: #526078; font-size: 1.25rem; line-height: 1.7; }
-    .other-pages { margin: 1.5rem 0 0; color: #526078; }
-    .yellow-button { display: inline-block; margin-top: .5rem; padding: .8rem 1.2rem; border-radius: .6rem; background: #facc15; color: #172033; font-weight: 600; text-decoration: none; }
-    .yellow-button:hover, .yellow-button:focus-visible { background: #eab308; text-decoration: underline; }
-    .pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-    .card { overflow: hidden; border: 1px solid #dfe5ef; border-radius: 1.5rem; background: #fff; }
-    .card-info { padding: 1.5rem 2rem; }
-    .card h2 { margin: 0 0 .25rem; font-size: 1.5rem; }
-    .card h2 a { color: #3448c5; text-decoration: none; }
-    .card h2 a:hover, .card h2 a:focus-visible { text-decoration: underline; }
-    .card p { margin: 0; color: #526078; line-height: 1.5; }
+    .menu { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 1rem; padding: .75rem; border: 1px solid #dfe5ef; border-radius: 1rem; background: #fff; }
+    .menu button { padding: .75rem 1rem; border: 0; border-radius: .6rem; background: transparent; color: #3448c5; font: inherit; font-weight: 600; cursor: pointer; }
+    .menu button:hover, .menu button:focus-visible { background: #eef0ff; }
+    .menu button[aria-selected="true"] { background: #3448c5; color: #fff; }
+    .menu button[data-url="https://erfanios.github.io/floyd-warshall-algorithm/"] { background: #facc15; color: #172033; }
+    .menu button[data-url="https://erfanios.github.io/floyd-warshall-algorithm/"][aria-selected="true"] { background: #eab308; }
+    .viewer { overflow: hidden; border: 1px solid #dfe5ef; border-radius: 1.5rem; background: #fff; }
+    .viewer-info { padding: 1.5rem 2rem; }
+    .viewer h2 { margin: 0 0 .25rem; font-size: 1.5rem; }
+    .viewer-info p { margin: 0; color: #526078; line-height: 1.5; }
     .direct-link { display: inline-block; margin-top: .5rem; color: #3448c5; }
     .preview { height: 70vh; min-height: 28rem; overflow: hidden; border-top: 1px solid #dfe5ef; }
     iframe { display: block; width: 125%; height: 87.5vh; border: 0; transform: scale(.8); transform-origin: top left; }
     @media (max-width: 700px) {
       body { padding: 2rem 1rem; }
-      .pages { grid-template-columns: 1fr; gap: 1rem; }
-      .card-info { padding: 1.25rem; }
+      .menu { gap: .4rem; }
+      .menu button { padding: .65rem .75rem; }
+      .viewer-info { padding: 1.25rem; }
       .preview { height: 60vh; min-height: 22rem; }
       iframe { width: 111.12%; height: 66.67vh; transform: scale(.9); }
     }
@@ -42,31 +43,57 @@
   <main>
     <h1>Hello, I’m Erfan.</h1>
     <p class="intro">I’m currently studying AI and Data Science. Here you can find some of my online resources, including my LaTeX PDFs and Markdown notes.</p>
-    <p class="other-pages">My Floyd–Warshall calculator.<br>
-      <a class="yellow-button" href="https://erfanios.github.io/floyd-warshall-algorithm/">Floyd–Warshall Pages</a>
-    </p>
-    <div class="pages">
-      <section class="card">
-        <div class="card-info">
-          <h2><a href="https://erfanios.github.io/pdf-hub/">My PDFs</a></h2>
-          <p>LaTeX documents and other PDF resources.</p>
-          <a class="direct-link" href="https://erfanios.github.io/pdf-hub/">Open My PDFs</a>
-        </div>
-        <div class="preview">
-          <iframe src="https://erfanios.github.io/pdf-hub/" title="My PDFs"></iframe>
-        </div>
-      </section>
-      <section class="card">
-        <div class="card-info">
-          <h2><a href="https://erfanios.github.io/blogs-mkdocs/">My Blogs &amp; Notes</a></h2>
-          <p>Markdown notes and blog posts.</p>
-          <a class="direct-link" href="https://erfanios.github.io/blogs-mkdocs/">Open My Blogs &amp; Notes</a>
-        </div>
-        <div class="preview">
-          <iframe src="https://erfanios.github.io/blogs-mkdocs/" title="My Blogs and Notes"></iframe>
-        </div>
-      </section>
-    </div>
+
+    <nav class="menu" role="tablist" aria-label="Choose a page to preview">
+      <button type="button" role="tab" aria-selected="true" data-url="https://erfanios.github.io/pdf-hub/" data-title="My PDFs" data-description="LaTeX documents and other PDF resources.">My PDFs</button>
+      <button type="button" role="tab" aria-selected="false" data-url="https://erfanios.github.io/blogs-mkdocs/" data-title="My Blogs &amp; Notes" data-description="Markdown notes and blog posts." tabindex="-1">My Blogs &amp; Notes</button>
+      <button type="button" role="tab" aria-selected="false" data-url="https://erfanios.github.io/floyd-warshall-algorithm/" data-title="Floyd–Warshall" data-description="Explore my Floyd–Warshall project and graph algorithm pages." tabindex="-1">Floyd–Warshall</button>
+    </nav>
+
+    <section class="viewer" role="tabpanel">
+      <div class="viewer-info">
+        <h2 id="page-title">My PDFs</h2>
+        <p id="page-description">LaTeX documents and other PDF resources.</p>
+        <a class="direct-link" id="page-link" href="https://erfanios.github.io/pdf-hub/" target="_blank" rel="noopener noreferrer">Open My PDFs in a new tab</a>
+      </div>
+      <div class="preview">
+        <iframe id="page-frame" src="https://erfanios.github.io/pdf-hub/" title="My PDFs"></iframe>
+      </div>
+    </section>
   </main>
+  <script>
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const frame = document.getElementById('page-frame');
+    const title = document.getElementById('page-title');
+    const description = document.getElementById('page-description');
+    const link = document.getElementById('page-link');
+
+    function selectTab(tab) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      frame.src = tab.dataset.url;
+      frame.title = tab.dataset.title;
+      title.textContent = tab.dataset.title;
+      description.textContent = tab.dataset.description;
+      link.href = tab.dataset.url;
+      link.textContent = `Open ${tab.dataset.title} in a new tab`;
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const direction = event.key === 'ArrowRight' ? 1 : -1;
+          const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+          selectTab(nextTab);
+          nextTab.focus();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
