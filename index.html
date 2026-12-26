@@ -4,13 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Erfan</title>
+  <style>
+    .pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    iframe { width: 100%; height: 75vh; border: 1px solid #ccc; }
+    @media (max-width: 700px) { .pages { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <h1>Hello, I'm Erfan</h1>
   <p>I'm currently studying AI and Data Science. Here are some of my online resources:</p>
-  <ul>
-    <li><a href="https://erfanios.github.io/pdf-hub/">My PDFs</a></li>
-    <li><a href="https://erfanios.github.io/blogs-mkdocs/">My Blogs</a></li>
-  </ul>
+  <div class="pages">
+    <section>
+      <h2>My PDFs</h2>
+      <iframe src="https://erfanios.github.io/pdf-hub/" title="My PDFs"></iframe>
+    </section>
+    <section>
+      <h2>My Blogs</h2>
+      <iframe src="https://erfanios.github.io/blogs-mkdocs/" title="My Blogs"></iframe>
+    </section>
+  </div>
 </body>
 </html>
