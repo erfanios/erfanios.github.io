@@ -3,25 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Erfan</title>
+  <meta name="description" content="Erfan's online PDFs, Markdown notes, and blog posts.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erfan | AI &amp; Data Science</title>
   <style>
-    .pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    iframe { width: 100%; height: 75vh; border: 1px solid #ccc; }
-    @media (max-width: 700px) { .pages { grid-template-columns: 1fr; } }
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #172033;
+      background: #f5f7fb;
+    }
+    body { margin: 0; padding: 3rem 2rem; }
+    main { width: min(100%, 96rem); margin: 0 auto; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(2.5rem, 7vw, 4.5rem); letter-spacing: -.04em; }
+    .intro { max-width: 46rem; margin: 0; color: #526078; font-size: 1.25rem; line-height: 1.7; }
+    .pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .card { overflow: hidden; border: 1px solid #dfe5ef; border-radius: 1.5rem; background: #fff; }
+    .card-info { padding: 1.5rem 2rem; }
+    .card h2 { margin: 0 0 .25rem; font-size: 1.5rem; }
+    .card h2 a { color: #3448c5; text-decoration: none; }
+    .card h2 a:hover, .card h2 a:focus-visible { text-decoration: underline; }
+    .card p { margin: 0; color: #526078; line-height: 1.5; }
+    .direct-link { display: inline-block; margin-top: .5rem; color: #3448c5; }
+    iframe { display: block; width: 100%; height: 70vh; min-height: 28rem; border: 0; border-top: 1px solid #dfe5ef; }
+    @media (max-width: 700px) {
+      body { padding: 2rem 1rem; }
+      .pages { grid-template-columns: 1fr; gap: 1rem; }
+      .card-info { padding: 1.25rem; }
+      iframe { height: 60vh; min-height: 22rem; }
+    }
   </style>
 </head>
 <body>
-  <h1>Hello, I'm Erfan</h1>
-  <p>I'm currently studying AI and Data Science. Here are some of my online resources:</p>
-  <div class="pages">
-    <section>
-      <h2><a href="https://erfanios.github.io/pdf-hub/">My PDFs</a></h2>
-      <iframe src="https://erfanios.github.io/pdf-hub/" title="My PDFs"></iframe>
-    </section>
-    <section>
-      <h2><a href="https://erfanios.github.io/blogs-mkdocs/">My Blogs</a></h2>
-      <iframe src="https://erfanios.github.io/blogs-mkdocs/" title="My Blogs"></iframe>
-    </section>
-  </div>
+  <main>
+    <h1>Hello, I’m Erfan.</h1>
+    <p class="intro">I’m currently studying AI and Data Science. Here you can find some of my online resources, including my LaTeX PDFs and Markdown notes.</p>
+    <div class="pages">
+      <section class="card">
+        <div class="card-info">
+          <h2><a href="https://erfanios.github.io/pdf-hub/">My PDFs</a></h2>
+          <p>LaTeX documents and other PDF resources.</p>
+          <a class="direct-link" href="https://erfanios.github.io/pdf-hub/">Open My PDFs</a>
+        </div>
+        <iframe src="https://erfanios.github.io/pdf-hub/" title="My PDFs"></iframe>
+      </section>
+      <section class="card">
+        <div class="card-info">
+          <h2><a href="https://erfanios.github.io/blogs-mkdocs/">My Blogs &amp; Notes</a></h2>
+          <p>Markdown notes and blog posts.</p>
+          <a class="direct-link" href="https://erfanios.github.io/blogs-mkdocs/">Open My Blogs &amp; Notes</a>
+        </div>
+        <iframe src="https://erfanios.github.io/blogs-mkdocs/" title="My Blogs and Notes"></iframe>
+      </section>
+    </div>
+  </main>
 </body>
 </html>
