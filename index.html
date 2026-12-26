@@ -24,12 +24,14 @@
     .card h2 a:hover, .card h2 a:focus-visible { text-decoration: underline; }
     .card p { margin: 0; color: #526078; line-height: 1.5; }
     .direct-link { display: inline-block; margin-top: .5rem; color: #3448c5; }
-    iframe { display: block; width: 100%; height: 70vh; min-height: 28rem; border: 0; border-top: 1px solid #dfe5ef; }
+    .preview { height: 70vh; min-height: 28rem; overflow: hidden; border-top: 1px solid #dfe5ef; }
+    iframe { display: block; width: 125%; height: 87.5vh; border: 0; transform: scale(.8); transform-origin: top left; }
     @media (max-width: 700px) {
       body { padding: 2rem 1rem; }
       .pages { grid-template-columns: 1fr; gap: 1rem; }
       .card-info { padding: 1.25rem; }
-      iframe { height: 60vh; min-height: 22rem; }
+      .preview { height: 60vh; min-height: 22rem; }
+      iframe { width: 111.12%; height: 66.67vh; transform: scale(.9); }
     }
   </style>
 </head>
@@ -44,7 +46,9 @@
           <p>LaTeX documents and other PDF resources.</p>
           <a class="direct-link" href="https://erfanios.github.io/pdf-hub/">Open My PDFs</a>
         </div>
-        <iframe src="https://erfanios.github.io/pdf-hub/" title="My PDFs"></iframe>
+        <div class="preview">
+          <iframe src="https://erfanios.github.io/pdf-hub/" title="My PDFs"></iframe>
+        </div>
       </section>
       <section class="card">
         <div class="card-info">
@@ -52,7 +56,9 @@
           <p>Markdown notes and blog posts.</p>
           <a class="direct-link" href="https://erfanios.github.io/blogs-mkdocs/">Open My Blogs &amp; Notes</a>
         </div>
-        <iframe src="https://erfanios.github.io/blogs-mkdocs/" title="My Blogs and Notes"></iframe>
+        <div class="preview">
+          <iframe src="https://erfanios.github.io/blogs-mkdocs/" title="My Blogs and Notes"></iframe>
+        </div>
       </section>
     </div>
   </main>
